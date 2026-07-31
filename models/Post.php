@@ -50,4 +50,9 @@ class Post {
         $stmt->execute([$userId]);
         return $stmt->fetchAll();
     }
+
+    public function delete(string $postId, int $userId) {
+        $stmt = $this->db->prepare('DELETE FROM posts WHERE id = ? AND user_id = ?');
+        return $stmt->execute([$postId, $userId]);
+    }
 }

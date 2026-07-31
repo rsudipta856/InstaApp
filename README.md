@@ -17,10 +17,12 @@ Aplikasi media sosial sederhana bergaya Instagram, dibangun dengan PHP Native MV
 
 | Fitur | Keterangan |
 |-------|------------|
-| Autentikasi | Register dan login dengan password ter-hash (bcrypt) |
+| Autentikasi | Register dan login dengan password ter-hash (bcrypt), notifikasi toast saat sukses daftar |
 | Buat Postingan | Teks dan gambar dengan preview sebelum upload |
 | Like | Tombol like/unlike per postingan |
-| Komentar | Kolom komentar langsung di feed |
+| Komentar | Kolom komentar langsung di feed dan halaman detail |
+| Hapus Postingan | Hapus post milik sendiri (tombol ikon di header post) |
+| Hapus Komentar | Hapus komentar milik sendiri (ikon di samping komentar) |
 | Profil | Foto profil, bio, statistik, gallery grid 3 kolom |
 | Edit Profil | Ubah nama, username, bio, dan foto profil |
 | Responsif | Sidebar desktop dan bottom navigation mobile |
@@ -92,6 +94,8 @@ Untuk Apache/XAMPP, cukup taruh project di `htdocs`; `.htaccess` sudah disediaka
 | `/post/{id}` | GET | Detail postingan dan komentar |
 | `/like` | POST | Toggle like |
 | `/comment` | POST | Kirim komentar |
+| `/delete-post` | POST | Hapus postingan (khusus pemilik) |
+| `/delete-comment` | POST | Hapus komentar (khusus pemilik) |
 | `/profile/{username}` | GET | Profil pengguna |
 | `/edit-profile` | GET | Form edit profil |
 | `/update-profile` | POST | Simpan perubahan profil |
@@ -135,6 +139,11 @@ instaapp/
 - Input di-escape dengan `htmlspecialchars()` sebelum ditampilkan
 - Validasi tipe file upload (jpeg/png/gif/webp)
 - Kontrol akses berbasis session (halaman wajib login)
+- Kontrol kepemilikan: hanya pemilik yang dapat menghapus post/komentarnya sendiri, dicek di SQL (`WHERE id = ? AND user_id = ?`)
+
+## Dokumentasi
+
+- **Dokumentasi Fungsi** — `Tutor.md`, penjelasan lengkap setiap method, parameter, return value, dan alur data
 
 ## Video Demo
 

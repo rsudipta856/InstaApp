@@ -1,7 +1,6 @@
 <?php
 $errors = $errors ?? [];
-$success = $_SESSION['success'] ?? '';
-unset($_SESSION['success']);
+$success = $success ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -18,6 +17,20 @@ unset($_SESSION['success']);
 </head>
 <body class="auth-page">
 
+<?php if ($success): ?>
+<div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index:1055">
+    <div class="toast border-0 bg-success text-white" id="successToast">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-1"></i>
+                <?= htmlspecialchars($success) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
 <div class="auth-card">
     <div class="card">
         <div class="card-body">
@@ -29,10 +42,6 @@ unset($_SESSION['success']);
 
             <?php if ($errors): ?>
                 <div class="alert alert-danger py-2 px-3 small"><?= implode('<br>', $errors) ?></div>
-            <?php endif; ?>
-
-            <?php if ($success): ?>
-                <div class="alert alert-success py-2 px-3 small"><?= htmlspecialchars($success) ?></div>
             <?php endif; ?>
 
             <form method="post" action="/do-login">
@@ -55,5 +64,13 @@ unset($_SESSION['success']);
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var toastEl = document.getElementById('successToast');
+    if (toastEl) {
+        new bootstrap.Toast(toastEl, { delay: 3500 }).show();
+    }
+});
+</script>
 </body>
 </html>

@@ -6,8 +6,9 @@ $postsCount = $postsCount ?? 0;
 $followersCount = $followersCount ?? 0;
 $followingCount = $followingCount ?? 0;
 $isOwnProfile = $currentUser && $currentUser['id'] === $profileUser['id'];
+$errors = $_SESSION['errors'] ?? [];
 $success = $_SESSION['success'] ?? '';
-unset($_SESSION['success']);
+unset($_SESSION['errors'], $_SESSION['success']);
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -19,6 +20,9 @@ require __DIR__ . '/partials/header.php';
         </div>
 
         <div class="col-lg-9">
+            <?php if ($errors): ?>
+                <div class="alert alert-danger py-2 px-3 small mb-3"><?= implode('<br>', $errors) ?></div>
+            <?php endif; ?>
             <?php if ($success): ?>
                 <div class="alert alert-success py-2 px-3 small mb-3"><?= htmlspecialchars($success) ?></div>
             <?php endif; ?>

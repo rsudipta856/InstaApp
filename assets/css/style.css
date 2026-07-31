@@ -236,6 +236,18 @@ body {
   font-size: 1.15rem;
 }
 
+.post-delete-btn {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  color: var(--app-muted);
+  cursor: pointer;
+}
+
+.post-delete-btn:hover {
+  color: #dc3545;
+}
+
 /* Comments */
 .comments-section {
   border-top: 1px solid var(--app-border);

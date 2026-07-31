@@ -70,6 +70,14 @@ require __DIR__ . '/partials/header.php';
                                 <a href="/profile/<?= htmlspecialchars($post['author']) ?>" class="post-user"><?= htmlspecialchars($post['author_name'] ?: $post['author']) ?></a>
                                 <div class="post-time"><?= date('d M Y H:i', strtotime($post['created_at'])) ?></div>
                             </div>
+                            <?php if ($post['user_id'] == $currentUser['id']): ?>
+                            <form method="post" action="/delete-post" class="ms-auto m-0" onsubmit="return confirm('Hapus post ini?')">
+                                <input type="hidden" name="post_id" value="<?= htmlspecialchars($post['id']) ?>">
+                                <button type="submit" class="post-delete-btn" title="Hapus post">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                            <?php endif; ?>
                         </div>
                     </div>
 
@@ -109,6 +117,14 @@ require __DIR__ . '/partials/header.php';
                         <div class="comment-item">
                             <a href="/profile/<?= htmlspecialchars($comment['username']) ?>" class="comment-user"><?= htmlspecialchars($comment['username']) ?></a>
                             <span class="comment-text"><?= htmlspecialchars($comment['text']) ?></span>
+                            <?php if ($comment['user_id'] == $currentUser['id']): ?>
+                            <form method="post" action="/delete-comment" class="ms-auto m-0" onsubmit="return confirm('Hapus komentar ini?')">
+                                <input type="hidden" name="comment_id" value="<?= (int) $comment['id'] ?>">
+                                <button type="submit" class="post-delete-btn" title="Hapus komentar">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </form>
+                            <?php endif; ?>
                         </div>
                         <?php endforeach; ?>
                     </div>

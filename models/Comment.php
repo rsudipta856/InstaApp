@@ -18,7 +18,7 @@ class Comment {
 
         $placeholders = implode(',', array_fill(0, count($postIds), '?'));
         $stmt = $this->db->prepare(
-            "SELECT c.post_id, u.username, c.text, c.created_at
+            "SELECT c.id, c.post_id, c.user_id, u.username, c.text, c.created_at
              FROM comments c
              JOIN users u ON c.user_id = u.id
              WHERE c.post_id IN ($placeholders)
@@ -26,5 +26,10 @@ class Comment {
         );
         $stmt->execute($postIds);
         return $stmt->fetchAll();
+    }
+
+    public function delete(int $commentId, int $userId) {
+        $stmt = $this->db->prepare('DELETE FROM comments WHERE id = ? AND user_id = ?');
+        return $stmt->execute([$commentId, $userId]);
     }
 }

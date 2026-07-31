@@ -3,6 +3,9 @@ $currentUser = $currentUser ?? null;
 $post = $post ?? [];
 $comments = $comments ?? [];
 $liked = $liked ?? false;
+$errors = $_SESSION['errors'] ?? [];
+$success = $_SESSION['success'] ?? '';
+unset($_SESSION['errors'], $_SESSION['success']);
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -13,6 +16,13 @@ require __DIR__ . '/partials/header.php';
             <a href="/" class="btn btn-light btn-sm mb-3">
                 <i class="bi bi-arrow-left"></i> Kembali
             </a>
+
+            <?php if ($errors): ?>
+                <div class="alert alert-danger py-2 px-3 small"><?= implode('<br>', $errors) ?></div>
+            <?php endif; ?>
+            <?php if ($success): ?>
+                <div class="alert alert-success py-2 px-3 small"><?= htmlspecialchars($success) ?></div>
+            <?php endif; ?>
 
             <div class="detail-card">
                 <div class="row g-0">
@@ -38,6 +48,14 @@ require __DIR__ . '/partials/header.php';
                                 <a href="/profile/<?= htmlspecialchars($post['author']) ?>" class="post-user"><?= htmlspecialchars($post['author_name'] ?: $post['author']) ?></a>
                                 <div class="post-time"><?= date('d M Y H:i', strtotime($post['created_at'])) ?></div>
                             </div>
+                            <?php if ($post['user_id'] == $currentUser['id']): ?>
+                            <form method="post" action="/delete-post" class="ms-auto m-0" onsubmit="return confirm('Hapus post ini?')">
+                                <input type="hidden" name="post_id" value="<?= htmlspecialchars($post['id']) ?>">
+                                <button type="submit" class="post-delete-btn" title="Hapus post">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                            <?php endif; ?>
                         </div>
 
                         <div class="p-3 flex-grow-1 overflow-auto" style="max-height:300px">
@@ -54,6 +72,14 @@ require __DIR__ . '/partials/header.php';
                                     <div class="comment-item">
                                         <a href="/profile/<?= htmlspecialchars($comment['username']) ?>" class="comment-user"><?= htmlspecialchars($comment['username']) ?></a>
                                         <span class="comment-text"><?= htmlspecialchars($comment['text']) ?></span>
+                                        <?php if ($comment['user_id'] == $currentUser['id']): ?>
+                                        <form method="post" action="/delete-comment" class="ms-auto m-0" onsubmit="return confirm('Hapus komentar ini?')">
+                                            <input type="hidden" name="comment_id" value="<?= (int) $comment['id'] ?>">
+                                            <button type="submit" class="post-delete-btn" title="Hapus komentar">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </form>
+                                        <?php endif; ?>
                                     </div>
                                     <?php endforeach; ?>
                                 <?php else: ?>

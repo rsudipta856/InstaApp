@@ -221,6 +221,50 @@ class HomeController extends Controller {
         exit;
     }
 
+    public function deletePost() {
+        $currentUser = $this->getCurrentUser();
+        if (!$currentUser) {
+            header('Location: /login');
+            exit;
+        }
+
+        $postId = $_POST['post_id'] ?? '';
+        $post = $this->postModel->findById($postId);
+
+        if (!$post || (int) $post['user_id'] !== (int) $currentUser['id']) {
+            $_SESSION['errors'] = ['Post tidak ditemukan atau bukan milik kamu.'];
+        } else {
+            if ($post['image'] && file_exists(__DIR__ . '/../uploads/' . $post['image'])) {
+                unlink(__DIR__ . '/../uploads/' . $post['image']);
+            }
+            $this->postModel->delete($postId, $currentUser['id']);
+            $_SESSION['success'] = 'Post berhasil dihapus.';
+        }
+
+        $referer = $_SERVER['HTTP_REFERER'] ?? '/';
+        header("Location: $referer");
+        exit;
+    }
+
+    public function deleteComment() {
+        $currentUser = $this->getCurrentUser();
+        if (!$currentUser) {
+            header('Location: /login');
+            exit;
+        }
+
+        $commentId = (int) ($_POST['comment_id'] ?? 0);
+        if ($this->commentModel->delete($commentId, $currentUser['id'])) {
+            $_SESSION['success'] = 'Komentar berhasil dihapus.';
+        } else {
+            $_SESSION['errors'] = ['Komentar tidak ditemukan atau bukan milik kamu.'];
+        }
+
+        $referer = $_SERVER['HTTP_REFERER'] ?? '/';
+        header("Location: $referer");
+        exit;
+    }
+
     // Post Detail
 
     public function post(string $postId) {
@@ -237,7 +281,6 @@ class HomeController extends Controller {
         }
 
         $comments = $this->commentModel->allByPostIds([$postId]);
-        $comments = $comments[$postId] ?? [];
         $liked = $this->likeModel->findByUserAndPost($currentUser['id'], $postId);
 
         $this->view('detail_post', [
