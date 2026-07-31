@@ -1,8 +1,8 @@
 <div align="center">
 
-# 📸 InstaApp
+# InstaApp
 
-**Aplikasi media sosial sederhana bergaya Instagram** — dibangun dengan PHP Native MVC, Bootstrap 5, dan MySQL.
+Aplikasi media sosial sederhana bergaya Instagram, dibangun dengan PHP Native MVC, Bootstrap 5, dan MySQL.
 
 ![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
@@ -13,34 +13,34 @@
 
 ---
 
-## ✨ Fitur
+## Fitur
 
 | Fitur | Keterangan |
 |-------|------------|
-| 🔐 **Autentikasi** | Register & login dengan password ter-hash (bcrypt) |
-| 📝 **Buat Postingan** | Teks + gambar dengan preview sebelum upload |
-| ❤️ **Like** | Tombol like/unlike per postingan |
-| 💬 **Komentar** | Kolom komentar langsung di feed |
-| 👤 **Profil** | Foto profil, bio, statistik, gallery grid 3 kolom |
-| ✏️ **Edit Profil** | Ubah nama, username, bio, dan foto profil |
-| 📱 **Responsif** | Sidebar desktop ↔ Bottom navigation mobile |
+| Autentikasi | Register dan login dengan password ter-hash (bcrypt) |
+| Buat Postingan | Teks dan gambar dengan preview sebelum upload |
+| Like | Tombol like/unlike per postingan |
+| Komentar | Kolom komentar langsung di feed |
+| Profil | Foto profil, bio, statistik, gallery grid 3 kolom |
+| Edit Profil | Ubah nama, username, bio, dan foto profil |
+| Responsif | Sidebar desktop dan bottom navigation mobile |
 
-## 🛠️ Teknologi
+## Teknologi
 
-- **PHP** — Native (tanpa framework), arsitektur MVC sederhana
+- **PHP** — native tanpa framework, arsitektur MVC sederhana
 - **MySQL** — via PDO (prepared statement, anti SQL injection)
-- **Bootstrap 5.3** — komponen & grid system
+- **Bootstrap 5.3** — komponen dan grid system
 - **Bootstrap Icons** — ikon
 - **Google Fonts Inter** — tipografi
 - **CSS/JS** — vanilla, file terpisah
 
-## 📋 Persyaratan
+## Persyaratan
 
-- PHP **8.0+**
-- MySQL **5.7+** / MariaDB
+- PHP 8.0+
+- MySQL 5.7+ / MariaDB
 - Server dengan URL rewriting (Apache + `.htaccess` atau `php -S`)
 
-## 🚀 Instalasi
+## Instalasi
 
 ### 1. Clone repository
 
@@ -57,7 +57,7 @@ mysql -u root -p < schema.sql
 
 Skrip akan membuat database `instaapp` beserta tabel `users`, `posts`, `likes`, dan `comments`.
 
-> **Catatan:** Jika tabel `users` sudah ada di database lama, jalankan:
+> **Catatan:** jika tabel `users` sudah ada di database lama, jalankan:
 > ```sql
 > ALTER TABLE users ADD COLUMN name VARCHAR(100) NOT NULL DEFAULT '' AFTER id;
 > ALTER TABLE users ADD COLUMN email VARCHAR(100) NOT NULL DEFAULT '' AFTER username;
@@ -82,11 +82,11 @@ Koneksi dibaca dari variabel environment (bisa lewat server/CLI):
 php -S localhost:8000 index.php
 ```
 
-Buka **http://localhost:8000** di browser.
+Buka `http://localhost:8000` di browser.
 
-> Untuk Apache/XAMPP: cukup taruh project di `htdocs`, `.htaccess` sudah disediakan.
+Untuk Apache/XAMPP, cukup taruh project di `htdocs`; `.htaccess` sudah disediakan.
 
-## 🧭 Route / Halaman
+## Route / Halaman
 
 | Route | Method | Deskripsi |
 |-------|--------|-----------|
@@ -96,7 +96,7 @@ Buka **http://localhost:8000** di browser.
 | `/do-register` | POST | Proses register |
 | `/` | GET | Feed / beranda (harus login) |
 | `/create-post` | POST | Buat postingan |
-| `/post/{id}` | GET | Detail postingan + komentar |
+| `/post/{id}` | GET | Detail postingan dan komentar |
 | `/like` | POST | Toggle like |
 | `/comment` | POST | Kirim komentar |
 | `/profile/{username}` | GET | Profil pengguna |
@@ -104,7 +104,7 @@ Buka **http://localhost:8000** di browser.
 | `/update-profile` | POST | Simpan perubahan profil |
 | `/logout` | GET | Keluar |
 
-## 📁 Struktur Project
+## Struktur Project
 
 ```
 instaapp/
@@ -117,7 +117,7 @@ instaapp/
 │   ├── css/style.css      # Custom CSS (minimal)
 │   └── js/app.js          # Custom JS (preview gambar, dll)
 ├── controllers/
-│   └── HomeController.php # Semua logic halaman & aksi
+│   └── HomeController.php # Semua logic halaman dan aksi
 ├── models/
 │   ├── Database.php       # Koneksi PDO (singleton)
 │   ├── User.php
@@ -134,26 +134,13 @@ instaapp/
 └── uploads/               # Tempat penyimpanan gambar
 ```
 
-## 📚 Dokumentasi
 
-- **[Dokumentasi Fungsi](Tutor.md)** — penjelasan lengkap setiap method & alur data
+## Keamanan
 
-## 🔒 Keamanan
-
-- Semua query memakai **prepared statement** PDO
+- Semua query memakai prepared statement PDO
 - Password di-hash dengan `password_hash()` (bcrypt)
 - Input di-escape dengan `htmlspecialchars()` sebelum ditampilkan
 - Validasi tipe file upload (jpeg/png/gif/webp)
 - Kontrol akses berbasis session (halaman wajib login)
 
-## 📄 Lisensi
 
-Distributed under the **MIT License**. Silakan pakai, modifikasi, dan kembangkan.
-
----
-
-<div align="center">
-
-Dibuat dengan ❤️ sebagai project pembelajaran PHP MVC.
-
-</div>
