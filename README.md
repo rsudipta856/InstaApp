@@ -141,9 +141,6 @@ instaapp/
 - Kontrol akses berbasis session (halaman wajib login)
 - Kontrol kepemilikan: hanya pemilik yang dapat menghapus post/komentarnya sendiri, dicek di SQL (`WHERE id = ? AND user_id = ?`)
 
-## Dokumentasi
-
-- **Dokumentasi Fungsi** — `Tutor.md`, penjelasan lengkap setiap method, parameter, return value, dan alur data
 
 ## Video Demo
 
