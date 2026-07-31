@@ -55,7 +55,7 @@ cd instaapp
 mysql -u root -p < database.sql
 ```
 
-Skrip akan membuat database `instaapp` beserta tabel `users`, `posts`, `likes`, dan `comments`.
+Script akan membuat database `instaapp` beserta tabel `users`, `posts`, `likes`, dan `comments`.
 
 
 ### 3. Konfigurasi koneksi database
