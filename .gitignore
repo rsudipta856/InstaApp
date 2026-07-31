@@ -1,0 +1,25 @@
+# Tutor & dokumen internal
+Tutor.md
+
+# File gambar upload user
+uploads/*
+!uploads/.gitkeep
+
+# Lingkungan
+.env
+.env.*
+*.local
+
+# IDE / editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sistem operasi
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Log & cache
+*.log
