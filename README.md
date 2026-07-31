@@ -52,18 +52,11 @@ cd instaapp
 ### 2. Buat database
 
 ```bash
-mysql -u root -p < schema.sql
+mysql -u root -p < database.sql
 ```
 
 Skrip akan membuat database `instaapp` beserta tabel `users`, `posts`, `likes`, dan `comments`.
 
-> **Catatan:** jika tabel `users` sudah ada di database lama, jalankan:
-> ```sql
-> ALTER TABLE users ADD COLUMN name VARCHAR(100) NOT NULL DEFAULT '' AFTER id;
-> ALTER TABLE users ADD COLUMN email VARCHAR(100) NOT NULL DEFAULT '' AFTER username;
-> ALTER TABLE users ADD COLUMN bio TEXT AFTER password;
-> ALTER TABLE users ADD COLUMN profile_pic VARCHAR(255) DEFAULT NULL AFTER bio;
-> ```
 
 ### 3. Konfigurasi koneksi database
 
@@ -111,7 +104,7 @@ instaapp/
 ├── index.php              # Entry point
 ├── App.php                # Router
 ├── Controller.php         # Base controller
-├── schema.sql             # Skema database
+├── database.sql             # Skema database
 ├── .htaccess              # URL rewriting (Apache)
 ├── assets/
 │   ├── css/style.css      # Custom CSS (minimal)
