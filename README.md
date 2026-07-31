@@ -136,4 +136,8 @@ instaapp/
 - Validasi tipe file upload (jpeg/png/gif/webp)
 - Kontrol akses berbasis session (halaman wajib login)
 
+## Video Demo
 
+Video demo aplikasi InstaApp dapat dilihat melalui Google Drive berikut:
+
+https://drive.google.com/drive/folders/1XykLmxAizBd4X3CRvByWecNUbv_RWLfn
